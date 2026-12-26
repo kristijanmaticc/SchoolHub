@@ -57,6 +57,24 @@ Nato odpri `http://localhost:8080`.
 
 `SUPABASE_ANON_KEY` je javna nastavitev. Nikoli ne dodaj `service_role` ključa v frontend ali `config.js`.
 
+## GitHub Pages in domena `schoolhub.xo.je`
+
+Repozitorij že vsebuje datoteko `CNAME` z domeno `schoolhub.xo.je`.
+
+1. Odpri `https://github.com/kristijanmaticc/SchoolHub/settings/pages`.
+2. Pri **Build and deployment** izberi **Deploy from a branch**.
+3. Izberi branch `main` in folder `/ (root)` ter shrani.
+4. Pri **Custom domain** vpiši `schoolhub.xo.je` in shrani.
+5. V upravljanju domen `xo.je` za poddomene `schoolhub` odstrani trenutni A zapis.
+6. Dodaj CNAME zapis:
+   - Ime/host: `schoolhub`
+   - Tip: `CNAME`
+   - Cilj/vrednost: `kristijanmaticc.github.io`
+7. Počakaj na razširitev DNS (navadno nekaj minut do nekaj ur).
+8. V GitHub Pages nastavitvah označi **Enforce HTTPS**, ko bo GitHub potrdil domeno.
+
+GitHub Pages mora biti aktiviran v repozitoriju. GitHub token, ki ga uporablja ta razvojno okolje, nima dovoljenja za aktiviranje Pages, zato koraka 1–4 mora opraviti lastnik repozitorija.
+
 ## Varnost
 
 - Ocene lahko berejo samo njihov učenec, učitelji in administratorji.
